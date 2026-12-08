@@ -473,7 +473,7 @@ async function connectToServer(baseUrl: string): Promise<boolean> {
   let newPlayer: SendspinPlayer;
   try {
     newPlayer = new SendspinPlayer({
-      url: `${baseUrl}/sendspin`,
+      url: `${baseUrl.replace(/\/$/, "")}/sendspin`,
       clientName,
       correctionMode: "sync", // Explicit sync mode for multi-device playback
       storage: memoryStorage,
