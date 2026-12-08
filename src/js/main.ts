@@ -923,6 +923,8 @@ function tryInitCafReceiver(): boolean {
       window.setVolume?.(hwVol.volume / 100, hwVol.muted);
       window.setStatus?.(currentPlayerState.isPlaying ? "Playing" : "Paused");
       if (player) {
+        player.setVolume(hwVol.volume);
+        player.setMuted(hwVol.muted);
         sendPlayerStatus(player);
       } else {
         sendStatusToSender({
@@ -1027,6 +1029,8 @@ function tryInitLegacyReceiver(): boolean {
     window.setVolume?.(hwVol.volume / 100, hwVol.muted);
     window.setStatus?.(currentPlayerState.isPlaying ? "Playing" : "Paused");
     if (player) {
+      player.setVolume(hwVol.volume);
+      player.setMuted(hwVol.muted);
       sendPlayerStatus(player);
     } else {
       sendStatusToSender({
