@@ -33,6 +33,7 @@ yarn preview
 - The sender page (`dist/index.html`) lets you enter the Sendspin server host, preferred codec, and sync delay.
 - When you cast, it launches the receiver app (`dist/receiver.html`) on the Cast device and sends a message over the custom namespace `urn:x-cast:sendspin` with `{ serverUrl, codecs, syncDelay }`.
 - The receiver creates a Sendspin JS SDK player, connects to `${serverUrl}/sendspin`, and streams audio directly to the device using Web Audio (direct output mode) with hardware volume integration.
+- The receiver plays only for a server that has paired with it. The sender page doesn't pair it.
 
 ## Cast Message Protocol
 
@@ -45,24 +46,46 @@ All messages between sender and receiver use the custom namespace `urn:x-cast:se
 ```json
 {
   "type": "config",
-  "serverUrl": "http://192.168.1.100:8927",
-  "playerId": "cast-abc123",
+  "serverUrl": "ws://192.168.1.100:8927",
   "playerName": "Living Room Speaker",
   "syncDelay": 0,
   "codecs": ["flac"]
 }
 ```
 
-| Field        | Type     | Required | Description                                                      |
-| ------------ | -------- | -------- | ---------------------------------------------------------------- |
-| `type`       | string   | No\*     | Message type (`"config"`). Optional for backwards compatibility. |
-| `serverUrl`  | string   | No       | Sendspin server URL. Triggers connection when changed.           |
-| `playerId`   | string   | No       | Player ID override.                                              |
-| `playerName` | string   | No       | Friendly name for the player.                                    |
-| `syncDelay`  | number   | No       | Sync delay in milliseconds (0-5000, positive = play earlier).    |
-| `codecs`     | string[] | No       | Audio codecs: `["flac"]`, `["opus"]`, or `["pcm"]`.              |
+| Field        | Type     | Required | Description                                                       |
+| ------------ | -------- | -------- | ----------------------------------------------------------------- |
+| `type`       | string   | No\*     | Message type (`"config"`). Optional for backwards compatibility.  |
+| `serverUrl`  | string   | No       | Sendspin server URL (`ws://` or `wss://`). Connects when changed. |
+| `playerName` | string   | No       | Friendly name for the player.                                     |
+| `syncDelay`  | number   | No       | Sync delay in milliseconds (0-5000, positive = play earlier).     |
+| `codecs`     | string[] | No       | Audio codecs: `["flac"]`, `["opus"]`, or `["pcm"]`.               |
+
+**Identify message** (`type: "identify"`): Asks the receiver for its Sendspin identity. The receiver answers the asking sender with an identity message.
+
+```json
+{
+  "type": "identify"
+}
+```
 
 ### Receiver → Sender Messages
+
+**Identity message** (`type: "identity"`): Sent in answer to an identify message. The server uses it to recognize and pair the receiver.
+
+```json
+{
+  "type": "identity",
+  "clientId": "<client id>",
+  "pairingToken": "<pairing token>"
+}
+```
+
+| Field          | Type   | Description                                                          |
+| -------------- | ------ | -------------------------------------------------------------------- |
+| `type`         | string | Message type (`"identity"`).                                         |
+| `clientId`     | string | The receiver's Sendspin client id. It changes on every launch.       |
+| `pairingToken` | string | The receiver's pairing token. It is a secret and must not be logged. |
 
 **Status message** (`type: "status"`): Sent periodically by the receiver to report player state.
 

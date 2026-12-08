@@ -24,8 +24,8 @@
     "castId": "DD107DDB"
   },
   {
-    "name": "ma-2.8 branch (fallback, delete later)",
-    "branch": "ma-2.8",
+    "name": "ma-2.11 branch",
+    "branch": "ma-2.11",
     "path": ".",
     "castId": "938CBF87"
   }
