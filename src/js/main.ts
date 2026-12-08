@@ -625,6 +625,9 @@ async function connectToServer(baseUrl: string): Promise<boolean> {
     console.log("Sendspin: Connected - ready to play");
     window.setStatus?.("Ready to play");
     player = newPlayer;
+    const hwVol = getHardwareVolume();
+    newPlayer.setVolume(hwVol.volume);
+    newPlayer.setMuted(hwVol.muted);
     sendStatusToSender({ state: "connected", message: "Ready to play" });
 
     // Track current connection settings for change detection (only on success)
