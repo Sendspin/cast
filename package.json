@@ -16,11 +16,11 @@
     "@sendspin/sendspin-js": "3.1.0"
   },
   "devDependencies": {
-    "@types/chromecast-caf-receiver": "^6.0.25",
+    "@types/chromecast-caf-receiver": "^7.0.1",
     "@types/node": "^25.5.0",
-    "@typescript-eslint/eslint-plugin": "8.56.0",
-    "@typescript-eslint/parser": "8.57.1",
-    "eslint": "10.1.0",
+    "@typescript-eslint/eslint-plugin": "8.75.0",
+    "@typescript-eslint/parser": "8.75.0",
+    "eslint": "10.16.0",
     "eslint-config-prettier": "10.1.8",
     "eslint-plugin-prettier": "5.5.5",
     "husky": "^9.1.7",
