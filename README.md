@@ -2,14 +2,14 @@
 
 Chromecast receiver for Sendspin. It runs a custom Cast receiver web app that connects to a Sendspin server over WebSocket using the Sendspin JS SDK.
 
-- Receiver app: `src/main.ts` (built to `dist/assets/receiver-*.js` and loaded by `dist/receiver.html`)
-- Sender demo page: `html/index.html` (built to `dist/index.html`) to control the cast receiver.
+- Receiver app: `src/js/main.ts` (built to `dist/assets/receiver-*.js` and loaded by `dist/receiver.html`)
+- Sender demo page: `src/index.html` (built to `dist/index.html`) to control the cast receiver.
 
 ## Quick Start
 
 Prerequisites:
 
-- Node 18+
+- Node 20.19+ or 22.13+
 - Yarn 1.x (or npm)
 - A Chromecast/Google TV/Cast Audio device on your network
 
