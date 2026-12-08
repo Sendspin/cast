@@ -1,4 +1,8 @@
-import { SendspinPlayer, ServerStateMetadata } from "@sendspin/sendspin-js";
+import {
+  loadSendspinClientIdentity,
+  SendspinPlayer,
+  ServerStateMetadata,
+} from "@sendspin/sendspin-js";
 
 const errorAudioUrl = new URL(
   "../assets/error-incompatible.mp3",
@@ -266,8 +270,7 @@ function sendStatusToSender(status: {
   }
 }
 
-// Player ID, name, codecs, and sync delay provided by the sender
-let providedPlayerId: string | null = null;
+// Player name, codecs, and sync delay provided by the sender
 let providedPlayerName: string | null = null;
 let providedCodecs: Codec[] | null = null;
 let providedSyncDelay: number = 0;
@@ -402,33 +405,6 @@ window.onunhandledrejection = (event) => {
   event.preventDefault();
 };
 
-// Generate or get player ID (persisted in localStorage)
-function getPlayerId(): string {
-  // If a player ID was provided by the sender, use it
-  if (providedPlayerId) {
-    localStorage.setItem("sendspin_player_id", providedPlayerId);
-    return providedPlayerId;
-  }
-
-  const params = new URLSearchParams(window.location.search);
-  const paramId = params.get("player_id");
-  if (paramId) {
-    localStorage.setItem("sendspin_player_id", paramId);
-    return paramId;
-  }
-
-  // Check localStorage for existing ID
-  const storedId = localStorage.getItem("sendspin_player_id");
-  if (storedId) {
-    return storedId;
-  }
-
-  // Generate and store a new ID
-  const newId = `cast-${Math.random().toString(36).substring(2, 10)}`;
-  localStorage.setItem("sendspin_player_id", newId);
-  return newId;
-}
-
 // Update debug info
 function updateDebug(player: SendspinPlayer) {
   const sync = player.timeSyncInfo;
@@ -478,9 +454,7 @@ async function connectToServer(baseUrl: string): Promise<boolean> {
     player = undefined;
   }
 
-  const playerId = getPlayerId();
-
-  console.log("Sendspin: Connecting to", baseUrl, "as", playerId);
+  console.log("Sendspin: Connecting to", baseUrl);
   window.setStatus?.("Connecting...");
   sendStatusToSender({
     state: "connecting",
@@ -499,11 +473,13 @@ async function connectToServer(baseUrl: string): Promise<boolean> {
   let newPlayer: SendspinPlayer;
   try {
     newPlayer = new SendspinPlayer({
-      playerId,
-      baseUrl,
+      url: `${baseUrl}/sendspin`,
       clientName,
       correctionMode: "sync", // Explicit sync mode for multi-device playback
-      storage: memoryStorage, // Cast doesn't support localStorage
+      storage: memoryStorage,
+      onPairing: (event, detail) => {
+        console.log("Sendspin: Pairing", event, detail ?? "");
+      },
       syncDelay: providedSyncDelay,
       bufferCapacity: 1024 * 1024 * 2, // 2MB (GC4A memory constraint)
       // Use codecs from sender config, default to PCM for maximum compatibility.
@@ -748,7 +724,7 @@ async function ensureCastSdkLoaded(): Promise<LoadedCastSdk | null> {
   return null;
 }
 
-function handleSenderMessage(rawMessage: unknown) {
+function handleSenderMessage(rawMessage: unknown, senderId?: string) {
   if (!rawMessage) {
     return;
   }
@@ -763,10 +739,19 @@ function handleSenderMessage(rawMessage: unknown) {
   console.log("Sendspin: Received message from sender:", message);
 
   const data = message as Record<string, unknown>;
+  if (data.type === "identify") {
+    const { clientId, pairingToken } =
+      loadSendspinClientIdentity(memoryStorage);
+    // The reply holds the pairing token, so it goes to the asking sender only.
+    castContext?.sendCustomMessage(CAST_NAMESPACE, senderId, {
+      type: "identity",
+      clientId,
+      pairingToken,
+    });
+    return;
+  }
   const serverUrl =
     typeof data.serverUrl === "string" ? data.serverUrl : undefined;
-  const playerId =
-    typeof data.playerId === "string" ? data.playerId : undefined;
   const playerName =
     typeof data.playerName === "string" ? data.playerName : undefined;
   const syncDelay =
@@ -789,10 +774,6 @@ function handleSenderMessage(rawMessage: unknown) {
       providedCodecs = filteredCodecs;
       console.log("Sendspin: Using codecs from sender:", filteredCodecs);
     }
-  }
-  if (playerId) {
-    providedPlayerId = playerId;
-    console.log("Sendspin: Using player ID from sender:", playerId);
   }
   if (playerName) {
     providedPlayerName = playerName;
@@ -936,7 +917,7 @@ function tryInitCafReceiver(): boolean {
 
   context.addCustomMessageListener(CAST_NAMESPACE, (event: any) => {
     hasSenderConnected = true;
-    handleSenderMessage(event?.data);
+    handleSenderMessage(event?.data, event?.senderId);
   });
 
   const startOptions: Record<string, unknown> = {
@@ -986,11 +967,15 @@ function tryInitLegacyReceiver(): boolean {
       (manager as any).setSystemVolumeMuted?.(muted),
     sendCustomMessage: (
       _namespace: string,
-      _senderId: string | undefined,
+      senderId: string | undefined,
       data: unknown,
     ) => {
       const payload = typeof data === "string" ? data : JSON.stringify(data);
-      messageBus.broadcast(payload);
+      if (senderId) {
+        messageBus.send(senderId, payload);
+      } else {
+        messageBus.broadcast(payload);
+      }
     },
     stop: () => (manager as any).stop?.(),
   };
@@ -1039,7 +1024,7 @@ function tryInitLegacyReceiver(): boolean {
 
   messageBus.onMessage = (event: any) => {
     hasSenderConnected = true;
-    handleSenderMessage(event?.data);
+    handleSenderMessage(event?.data, event?.senderId);
   };
 
   manager.start({
