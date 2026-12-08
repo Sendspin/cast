@@ -477,6 +477,7 @@ async function connectToServer(baseUrl: string): Promise<boolean> {
       clientName,
       correctionMode: "sync", // Explicit sync mode for multi-device playback
       storage: memoryStorage,
+      unpairedAccess: false,
       onPairing: (event, detail) => {
         console.log("Sendspin: Pairing", event, detail ?? "");
       },
