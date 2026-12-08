@@ -33,6 +33,7 @@ yarn preview
 - The sender page (`dist/index.html`) lets you enter the Sendspin server host, preferred codec, and sync delay.
 - When you cast, it launches the receiver app (`dist/receiver.html`) on the Cast device and sends a message over the custom namespace `urn:x-cast:sendspin` with `{ serverUrl, codecs, syncDelay }`.
 - The receiver creates a Sendspin JS SDK player, connects to `${serverUrl}/sendspin`, and streams audio directly to the device using Web Audio (direct output mode) with hardware volume integration.
+- The receiver plays only for a server that has paired with it. The sender page doesn't pair it.
 
 ## Cast Message Protocol
 
