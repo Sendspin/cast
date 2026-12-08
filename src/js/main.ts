@@ -345,7 +345,7 @@ function handleFatalError(
   currentPlayerState = { isPlaying: false };
 
   if (player) {
-    player.disconnect("shutdown");
+    player.destroy("shutdown");
     player = undefined;
   }
 
@@ -450,7 +450,7 @@ async function connectToServer(baseUrl: string): Promise<boolean> {
   currentPlayerState = { isPlaying: false };
   if (player) {
     console.log("Sendspin: Disconnecting existing player before reconnect");
-    player.disconnect();
+    player.destroy();
     player = undefined;
   }
 
@@ -594,7 +594,7 @@ async function connectToServer(baseUrl: string): Promise<boolean> {
   try {
     await newPlayer.connect();
     if (generation !== connectGeneration) {
-      newPlayer.disconnect("another_server");
+      newPlayer.destroy("another_server");
       return true;
     }
 
