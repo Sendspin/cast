@@ -625,6 +625,9 @@ async function connectToServer(baseUrl: string): Promise<boolean> {
     console.log("Sendspin: Connected - ready to play");
     window.setStatus?.("Ready to play");
     player = newPlayer;
+    const hwVol = getHardwareVolume();
+    newPlayer.setVolume(hwVol.volume);
+    newPlayer.setMuted(hwVol.muted);
     sendStatusToSender({ state: "connected", message: "Ready to play" });
 
     // Track current connection settings for change detection (only on success)
@@ -923,6 +926,8 @@ function tryInitCafReceiver(): boolean {
       window.setVolume?.(hwVol.volume / 100, hwVol.muted);
       window.setStatus?.(currentPlayerState.isPlaying ? "Playing" : "Paused");
       if (player) {
+        player.setVolume(hwVol.volume);
+        player.setMuted(hwVol.muted);
         sendPlayerStatus(player);
       } else {
         sendStatusToSender({
@@ -1027,6 +1032,8 @@ function tryInitLegacyReceiver(): boolean {
     window.setVolume?.(hwVol.volume / 100, hwVol.muted);
     window.setStatus?.(currentPlayerState.isPlaying ? "Playing" : "Paused");
     if (player) {
+      player.setVolume(hwVol.volume);
+      player.setMuted(hwVol.muted);
       sendPlayerStatus(player);
     } else {
       sendStatusToSender({
