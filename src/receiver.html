@@ -554,5 +554,22 @@
       };
     </script>
     <script type="module" src="./js/main.ts"></script>
+    <script>
+      // Cast firmware older than Chrome 80 can't parse the module above, so it never
+      // runs there. Load the legacy build instead, after DOMContentLoaded so the
+      // module's syntax error is reported before the legacy build installs its
+      // error handler.
+      (function () {
+        try {
+          new Function("return a?.b ?? c");
+          return;
+        } catch (e) {}
+        document.addEventListener("DOMContentLoaded", function () {
+          var script = document.createElement("script");
+          script.src = "./assets/receiver-legacy.js";
+          document.body.appendChild(script);
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -5,7 +5,7 @@
   "description": "Chromecast receiver for Music Assistant using the Sendspin protocol",
   "scripts": {
     "dev": "vite",
-    "build": "rm -rf dist && vite build",
+    "build": "rm -rf dist && vite build && vite build --config vite.legacy.config.ts",
     "preview": "vite preview",
     "lint": "eslint . --fix",
     "lint:check": "eslint .",
@@ -13,7 +13,13 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@sendspin/sendspin-js": "6.1.0"
+    "@sendspin/sendspin-js": "file:vendor/sendspin-js-5a452e0.tgz",
+    "@stablelib/aes": "2.0.1",
+    "@stablelib/chacha20poly1305": "2.0.1",
+    "@stablelib/gcm": "2.0.1",
+    "@stablelib/hmac": "2.0.3",
+    "@stablelib/sha256": "2.0.3",
+    "@stablelib/x25519": "2.0.1"
   },
   "devDependencies": {
     "@types/chromecast-caf-receiver": "^7.0.1",

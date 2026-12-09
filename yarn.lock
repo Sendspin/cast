@@ -231,15 +231,155 @@
   resolved "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.1.1.tgz#bdb13954851dc43ef5b03992618e0ed5e03c0598"
   integrity sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==
 
-"@sendspin/sendspin-js@6.1.0":
-  version "6.1.0"
-  resolved "https://registry.yarnpkg.com/@sendspin/sendspin-js/-/sendspin-js-6.1.0.tgz#b8b02639fd54555189639e3d7387e6aeafbb401c"
-  integrity sha512-rWtsUwSNiKQBN3T5mqHp6tiPlcyEX1y2e++S0/fBjhFIpShyyd4DtriOKKyNqt1JaG1AKBixUqY5hgGuU6YQgA==
+"@sendspin/sendspin-js@file:vendor/sendspin-js-5a452e0.tgz":
+  version "0.1.0"
+  resolved "file:vendor/sendspin-js-5a452e0.tgz#6bd99cba05a3269f57882ef4d8360e948ba44865"
   dependencies:
     "@noble/ciphers" "^2.4.0"
     "@noble/curves" "^2.4.0"
     "@noble/hashes" "^2.4.0"
     opus-encdec "^0.1.1"
+
+"@stablelib/aead@^2.0.0":
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/@stablelib/aead/-/aead-2.0.0.tgz#473d19ec0ae8e61b89f7959fdddc3a4789ea9aa6"
+  integrity sha512-U/RMANRxbT/ahIpYsPSiFwDFNjADHdnCFfmo09MO1ai2XmerPAOPtMl0qmX7XVvygnACC6ijKDyHBoT2rGyElg==
+
+"@stablelib/aes@2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@stablelib/aes/-/aes-2.0.1.tgz#833fc86f3f49411b472f62473170f9a631c33a65"
+  integrity sha512-LpDuPe9Cr/IXXJaCHDCAITtVa7uLV6P+Cs3V8lZw87sElX7eOLk1OHTSzzvWagTJf++O+o3EISawHh1uzyi4qw==
+  dependencies:
+    "@stablelib/binary" "^2.0.1"
+    "@stablelib/blockcipher" "^2.0.0"
+    "@stablelib/wipe" "^2.0.1"
+
+"@stablelib/binary@^2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@stablelib/binary/-/binary-2.0.1.tgz#65c36a24e2c65f375e4c5c4cb340b9112d9badb6"
+  integrity sha512-U9iAO8lXgEDONsA0zPPSgcf3HUBNAqHiJmSHgZz62OvC3Hi2Bhc5kTnQ3S1/L+sthDTHtCMhcEiklmIly6uQ3w==
+  dependencies:
+    "@stablelib/int" "^2.0.1"
+
+"@stablelib/blockcipher@^2.0.0":
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/@stablelib/blockcipher/-/blockcipher-2.0.0.tgz#92282e41642c8b8bd20bbe979113af39a6393f41"
+  integrity sha512-c0iMTah5a5KxeqVyf6ejpaRkYanODvGaQn8wgvLLAnY23fHZMjhR6ycQVvasW2nIzAmc+faetpRORJqAfaE/yw==
+
+"@stablelib/bytes@^2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@stablelib/bytes/-/bytes-2.0.1.tgz#370f2cc74ab9db326c6b13a16acc04ae9a159c36"
+  integrity sha512-QIzI6V7nkJA5CjOZ7GoceBd4CIKrJoC471VaI6jh1xPQ2cMhkhQK4HddyzCXOR2y+fBF3/5B2HO3FXXI9C+Xzg==
+
+"@stablelib/chacha20poly1305@2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@stablelib/chacha20poly1305/-/chacha20poly1305-2.0.1.tgz#f402617702d764c0c853fd73d20945c51d78a305"
+  integrity sha512-kOoBsXbDPVRlelzXl+5WViycgM19lD7lF3Bc3KWI+DzId0Stc2HlxAfSc+Xpn3RgqSCl1ZNTXr33LegqBhBBaw==
+  dependencies:
+    "@stablelib/aead" "^2.0.0"
+    "@stablelib/binary" "^2.0.1"
+    "@stablelib/chacha" "^2.0.1"
+    "@stablelib/constant-time" "^2.0.1"
+    "@stablelib/poly1305" "^2.0.1"
+    "@stablelib/wipe" "^2.0.1"
+
+"@stablelib/chacha@^2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@stablelib/chacha/-/chacha-2.0.1.tgz#072e9d2e335bfb37af0617c554408881fba2fa23"
+  integrity sha512-lS1FqtNqofxe2vLkRsLli2m3x/XanUyAYRphLhdHumKeIsLbjbCXdCq3Pf/eWiO7G3QlSG5ViqnoVjktzfLWMg==
+  dependencies:
+    "@stablelib/binary" "^2.0.1"
+    "@stablelib/wipe" "^2.0.1"
+
+"@stablelib/constant-time@^2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@stablelib/constant-time/-/constant-time-2.0.1.tgz#038acebf25fe2ddd52c31a789dd27aa201251319"
+  integrity sha512-0NWPogffRm+UWBH0+iM5otZmNrVe5OHFIvyoNIVankMAYOQzMwcdVALOVPrB5Ho0dST+Oc3H8/hPh65Z8R/uew==
+
+"@stablelib/ctr@^2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@stablelib/ctr/-/ctr-2.0.1.tgz#63dc1df985b6fae3ddb6fb5c0a96e1aa11b03d55"
+  integrity sha512-lV5klc4348B21/kw2O88RivMDFCryaprHtzxk6wk+eS3X2ZiPDzKpsKCSOLcklDDynueGKgdxFDkf3L8YFCmPg==
+  dependencies:
+    "@stablelib/blockcipher" "^2.0.0"
+    "@stablelib/wipe" "^2.0.1"
+
+"@stablelib/gcm@2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@stablelib/gcm/-/gcm-2.0.1.tgz#a8885054db80b7015cf1592518d982b35482ed8d"
+  integrity sha512-M5el8454c3Yy7NTQtDovonFl+e9b7vaNksYfJJErL3fFUGs7AsWF3rSSYSokrbtY3t00ywv+w4WjYh0kcaez/Q==
+  dependencies:
+    "@stablelib/aead" "^2.0.0"
+    "@stablelib/binary" "^2.0.1"
+    "@stablelib/blockcipher" "^2.0.0"
+    "@stablelib/constant-time" "^2.0.1"
+    "@stablelib/ctr" "^2.0.1"
+    "@stablelib/wipe" "^2.0.1"
+
+"@stablelib/hash@^2.0.0":
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/@stablelib/hash/-/hash-2.0.0.tgz#7b74c372dc07187e273844e970a475f1338e92cf"
+  integrity sha512-u3WPSqGido8lwJuMcrBgM5K54LrPGhkWAdtsyccf7dGsLixAZUds77zOAbu7bvKPwQlmoByH0txBi5rTmEKuHg==
+
+"@stablelib/hmac@2.0.3":
+  version "2.0.3"
+  resolved "https://registry.yarnpkg.com/@stablelib/hmac/-/hmac-2.0.3.tgz#539633fa7bb24172c9da151ef1caeb245594948f"
+  integrity sha512-N5TRsx4AnLtztOpUjOoCIG0yIK22JzUGpKkLnJpz4SWIn65LSLQeI6iqtQaINJaDtfnZQR674T/RfFriJyb14Q==
+  dependencies:
+    "@stablelib/constant-time" "^2.0.1"
+    "@stablelib/hash" "^2.0.0"
+    "@stablelib/wipe" "^2.0.1"
+
+"@stablelib/int@^2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@stablelib/int/-/int-2.0.1.tgz#daf262843b158e6bb99ec029a14378ecdda2230f"
+  integrity sha512-Ht63fQp3wz/F8U4AlXEPb7hfJOIILs8Lq55jgtD7KueWtyjhVuzcsGLSTAWtZs3XJDZYdF1WcSKn+kBtbzupww==
+
+"@stablelib/keyagreement@^2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@stablelib/keyagreement/-/keyagreement-2.0.1.tgz#5d8fb2e8b7ded21d1b7ae4feb55cb90e78bce818"
+  integrity sha512-2+tWBLCMtWlHQ7GqjD5L+lQRyWtun4Lou0IOdTML8zuTuAS0EgihnHFx+4uMZwYU1In40J/WlpyKSLidHfStRQ==
+  dependencies:
+    "@stablelib/bytes" "^2.0.1"
+
+"@stablelib/poly1305@^2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@stablelib/poly1305/-/poly1305-2.0.1.tgz#9560bb0db5c9d37c2d74a3637cbc861f53110930"
+  integrity sha512-D8xfZcL/5zeVARJ9I2fZOUCnZvsJx8G4JDQvD+ecsnaCildPtqZDwqqjtOc4cfHAdScrMjOzUVsssjXUTBw3YQ==
+  dependencies:
+    "@stablelib/constant-time" "^2.0.1"
+    "@stablelib/wipe" "^2.0.1"
+
+"@stablelib/random@^2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@stablelib/random/-/random-2.0.1.tgz#b082eee976684a970d5f28ffbdea074a83ad2475"
+  integrity sha512-W6GAtXEEs7r+dSbuBsvoFmlyL3gLxle41tQkjKu17dDWtDdjhVUbtRfRCQcCUeczwkgjQxMPopgwYEvxXtHXGw==
+  dependencies:
+    "@stablelib/binary" "^2.0.1"
+    "@stablelib/wipe" "^2.0.1"
+
+"@stablelib/sha256@2.0.3":
+  version "2.0.3"
+  resolved "https://registry.yarnpkg.com/@stablelib/sha256/-/sha256-2.0.3.tgz#3658cd4a0a63ce15666708c28f1c1b156134b0c6"
+  integrity sha512-vs5f+iS+BMwqE1JVHn/gTs+Ajadl8Z14DnAar0Yy5mOkR6cY7gLlkGfCeOA2577LptKzY2/1FLOzB+SmCp5dnw==
+  dependencies:
+    "@stablelib/binary" "^2.0.1"
+    "@stablelib/hash" "^2.0.0"
+    "@stablelib/wipe" "^2.0.1"
+
+"@stablelib/wipe@^2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@stablelib/wipe/-/wipe-2.0.1.tgz#9bc1d20519aa4fc513fe1992cf8061bab33c3049"
+  integrity sha512-1eU2K9EgOcV4qc9jcP6G72xxZxEm5PfeI5H55l08W95b4oRJaqhmlWRc4xZAm6IVSKhVNxMi66V67hCzzuMTAg==
+
+"@stablelib/x25519@2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@stablelib/x25519/-/x25519-2.0.1.tgz#c825b0000de6e03138221e5ea22b34d5f27fd597"
+  integrity sha512-qi04HS2puHaBf50kM/kes5QcZFGsx8yF0YmCjLCOa/LPmnBaKEKX9ZR82OnnCwMn72YH13R/bBZgr/UP0aPFfA==
+  dependencies:
+    "@stablelib/keyagreement" "^2.0.1"
+    "@stablelib/random" "^2.0.1"
+    "@stablelib/wipe" "^2.0.1"
 
 "@types/chromecast-caf-receiver@^7.0.1":
   version "7.0.1"
