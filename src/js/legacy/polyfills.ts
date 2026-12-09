@@ -1,5 +1,5 @@
 // Built-ins that sendspin-js and its dependencies use without a feature check and
-// that Chrome 67 to 79 can lack.
+// that Chrome 62 to 79 can lack.
 
 // Added in Chrome 71
 if (typeof globalThis === "undefined") {
