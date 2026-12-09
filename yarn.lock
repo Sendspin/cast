@@ -231,10 +231,9 @@
   resolved "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.1.1.tgz#bdb13954851dc43ef5b03992618e0ed5e03c0598"
   integrity sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==
 
-"@sendspin/sendspin-js@6.1.0":
-  version "6.1.0"
-  resolved "https://registry.yarnpkg.com/@sendspin/sendspin-js/-/sendspin-js-6.1.0.tgz#b8b02639fd54555189639e3d7387e6aeafbb401c"
-  integrity sha512-rWtsUwSNiKQBN3T5mqHp6tiPlcyEX1y2e++S0/fBjhFIpShyyd4DtriOKKyNqt1JaG1AKBixUqY5hgGuU6YQgA==
+"@sendspin/sendspin-js@file:vendor/sendspin-js-5a452e0.tgz":
+  version "0.1.0"
+  resolved "file:vendor/sendspin-js-5a452e0.tgz#6bd99cba05a3269f57882ef4d8360e948ba44865"
   dependencies:
     "@noble/ciphers" "^2.4.0"
     "@noble/curves" "^2.4.0"

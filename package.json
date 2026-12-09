@@ -13,7 +13,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@sendspin/sendspin-js": "6.1.0",
+    "@sendspin/sendspin-js": "file:vendor/sendspin-js-5a452e0.tgz",
     "@stablelib/aes": "2.0.1",
     "@stablelib/chacha20poly1305": "2.0.1",
     "@stablelib/gcm": "2.0.1",
