@@ -3,6 +3,7 @@ import {
   SendspinPlayer,
   ServerStateMetadata,
 } from "@sendspin/sendspin-js";
+import { CastMediaSession } from "./cast-media-session";
 
 const errorAudioUrl = new URL(
   "../assets/error-incompatible.mp3",
@@ -294,6 +295,8 @@ let currentPlayerState: {
   isPlaying: boolean;
 } = { isPlaying: false };
 
+let castMediaSession: CastMediaSession | null = null;
+
 function toErrorMessage(error: unknown): string {
   if (error instanceof Error) {
     return error.message || error.name;
@@ -343,6 +346,7 @@ function handleFatalError(
 
   clearStatusIntervals();
   currentPlayerState = { isPlaying: false };
+  castMediaSession?.update(false, null);
 
   if (player) {
     player.destroy("shutdown");
@@ -448,6 +452,7 @@ async function connectToServer(baseUrl: string): Promise<boolean> {
   // Cleanup existing player and intervals before creating new one
   clearStatusIntervals();
   currentPlayerState = { isPlaying: false };
+  castMediaSession?.update(false, null);
   if (player) {
     console.log("Sendspin: Disconnecting existing player before reconnect");
     player.destroy();
@@ -510,6 +515,7 @@ async function connectToServer(baseUrl: string): Promise<boolean> {
           }
           const message = `Reconnecting (attempt ${attempt}/${RECONNECT_MAX_ATTEMPTS})...`;
           currentPlayerState = { isPlaying: false };
+          castMediaSession?.update(false, null);
           // Clear stale UI; library won't fire onStateChange while disconnected.
           window.setStatus?.(message);
           window.setPlaybackState?.(false);
@@ -549,6 +555,10 @@ async function connectToServer(baseUrl: string): Promise<boolean> {
         currentPlayerState = {
           isPlaying: state.isPlaying,
         };
+        castMediaSession?.update(
+          state.isPlaying,
+          state.serverState.metadata ?? null,
+        );
         const hwVol = getHardwareVolume();
 
         // Update status and playback state
@@ -952,6 +962,7 @@ function tryInitCafReceiver(): boolean {
     return false;
   }
   console.log("Sendspin: CAF Receiver started");
+  castMediaSession = new CastMediaSession(context.getPlayerManager());
 
   return true;
 }
